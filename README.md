@@ -21,6 +21,22 @@ The monthly panel spans January 2019–June 2024 (1,980 country-months, 30 count
 
 See the [result tables](results/tables/) and [audit](AUDIT.md) for inference and data caveats.
 
+## Results at a glance
+
+![Bidirectional local projections with country-clustered intervals](docs/figures/local-projections.png)
+
+Search interest does not reliably lead depreciation. In the reverse direction, the one-month estimate is positive, but its wild-cluster p-value is 0.100. The two panels use different units and scales.
+
+![Depreciation gradients by search exposure around Terra/LUNA and FTX](docs/figures/event-profiles.png)
+
+The event profiles compare currencies by pre-event search exposure. The dotted line marks the omitted month immediately before each event; the profiles do not isolate causal effects.
+
+![Country-month observations retained by local projection horizon](docs/figures/sample-by-horizon.png)
+
+Both projections retain 29 countries at every horizon. Longer horizons need more future observations, so the sample falls from 1,566 to 1,392 country-months.
+
+Run `make readme-figures` to regenerate these charts from the checked-in aggregate tables, without downloading source data.
+
 ## Reproduce locally
 
 From the repository root, using Python 3.11:
