@@ -1,0 +1,226 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,amsmath,booktabs,graphicx,setspace}
+\usepackage[authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\input{build/numbers.tex}
+\renewcommand{\thesection}{\Roman{section}}
+\setstretch{1.18}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\abovecaptionskip}{6pt}
+\hypersetup{pdftitle={USDT Search Interest and Currency Depreciation},pdfauthor={Alex Lin}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries USDT Search Interest and Currency Depreciation\par}
+\vspace{0.45em}
+{\large Which Comes First in Emerging Markets?\par}
+\vspace{0.75em}
+{\large Alex Lin}
+\end{center}
+
+\begin{abstract}
+Does increased interest in the dollar-linked stablecoin USDT precede local currency depreciation, or does interest follow exchange-rate movements? I compare both directions in a monthly panel of \PanelCountries{} emerging-market economies, with \CpiCountries{} in the inflation-controlled sample. Local projections show no evidence that rising USDT search interest precedes depreciation at the horizons studied. The reverse projection gives a positive estimate at the one-month horizon, but inference varies: the country-clustered, wild-cluster, and Driscoll--Kraay p-values are \ReverseCluster{}, \ReverseWild{}, and \ReverseDk{}, respectively. A shift-share diagnostic has a same-sample first-stage Wald statistic of \IVF{}, and exposure-based comparisons around Terra/LUNA and FTX do not establish a causal effect. The results concern search behavior, not stablecoin purchases or holdings.
+\end{abstract}
+
+\section{Introduction}
+A person looking for USDT during a depreciation may be looking for a way to hold a dollar-linked asset, checking whether a token remains redeemable, or simply following the news. These motives predict different links between search and financial transactions. They also make the timing of searches informative even when transaction flows are unobserved. If interest systematically rises before depreciation, one possibility is that searches anticipate pressure on the currency. If it rises only after depreciation, interest may instead be a response to that pressure. Neither sequence, by itself, isolates what moves an exchange rate.
+
+This study asks whether either timing pattern appears once persistent country differences, common monthly conditions, and recent movements in both series are taken into account. It treats the direction from search to FX and the direction from FX to search as separate empirical questions. A contemporaneous benchmark, a supply-based instrument diagnostic, and event-time profiles provide additional checks with different assumptions. The main conclusion rests on the local projections, not on the instrumental-variable estimate or on the interpretation of any single event.
+
+\clearpage
+\section{Literature and interpretation}
+The question fits into a broader literature on why households and firms use a currency other than the one issued at home. For example, \citet{gopinathstein} describe how the use of a dominant currency in trade and safe-asset demand can reinforce one another. That framework is not a model of USDT, but it explains why access to a dollar-linked instrument might matter even when a household's expenditures and wages remain denominated in local currency. A rise in the price of dollars can make currency substitution more attractive as a hedge; it can also make buying dollar-linked assets less affordable. This study does not impose a sign on their net effect.
+
+Internet searches capture a different margin. \citet{choivarian} show how search data can be used to predict or nowcast economic activity without being a direct measurement of that activity. In this setting, USDT searches may signal attention to a potential hedge, an exchange listing, a regulatory announcement, or concern about crypto markets. A search can come from a buyer, a seller, or someone who never transacts. An index response therefore cannot be translated into a change in stablecoin demand or a foreign-currency flow.
+
+The empirical design uses the local projection approach of \citet{jorda}: estimate a separate regression for each response horizon rather than imposing one dynamic system on the whole path. Estimating the reverse direction on the same panel puts the two timing questions on comparable footing. It does not turn either regressor into a structural innovation. I also examine two sources of variation that can look more plausibly external at first sight: world USDT supply growth interacting with lagged exposure, and the dates of global crypto events. The shift-share logic of \citet{borusyak} makes clear that a common shock interacted with local exposure still needs a credible identification argument. In this application, the validity of the supply variation is not established.
+
+The contribution is deliberately narrower than estimating the economic effect of digital dollarization. It is to document how far these data can distinguish the timing of search attention from the timing of depreciation, and to show how inference changes when the same estimates are evaluated under different assumptions about dependence.
+
+\clearpage
+\section{Data}
+\textbf{Coverage and frequency.} The balanced country-month grid contains \PanelCount{} rows across \PanelCountries{} emerging-market economies from \PanelStart{} through \PanelEnd{}. The main estimation window is \EstimationStart{} through \EstimationEnd{}; earlier rows supply lags and not all grid cells contain source observations. The inflation-controlled benchmark uses \MainObs{} observations across \CpiCountries{} economies. Venezuela does not have an inflation series in the panel, so it appears in the specification without inflation, not in the primary estimates.
+
+\textbf{Exchange rates and inflation.} Monthly end-of-period exchange rates from the Bank for International Settlements (BIS) are in local currency units per US dollar; a higher rate means depreciation. The model uses log changes in percentage-log-point units rather than arithmetic percentage returns. For Argentina, the primary series is the last available monthly blue-market dollar sell quote from Bluelytics. The official Argentine rate is an alternative specification, not a replacement for missing blue-rate observations. Venezuelan rates are put in comparable units across the currency redenomination. Lagged year-on-year inflation comes from the BIS or is calculated from IMF CPI levels using the same calendar month a year earlier.
+
+\textbf{Search and supply.} Google Trends provides country-specific search indexes for the terms USDT and Binance. Country/term series are collected separately and submonthly observations are averaged by calendar month. The models use the log of one plus the index so that zero responses are retained. A separate worldwide query from \ExposureStart{} through \ExposureEnd{} defines baseline USDT search exposure by country. The two kinds of index need not share a common scale. DefiLlama supplies the global USDT circulating-supply series used in the diagnostic; monthly growth uses the last observation available in each month.
+
+\textbf{Alignment and missingness.} Sources are joined to the country-month grid before constructing leads and lags, so gaps do not cause adjacent observed rows to masquerade as adjacent months. Estimates use complete observations for each specification. The rise and fall of the sample at the edges is therefore an accounting feature of the design and not a claim that the countries entering a forecast at every horizon are representative of all emerging markets.
+
+\clearpage
+\section{Methodology}
+Let $s_{it}=\log(1+\mathrm{Trends}_{it})$, $q_{it}=\log(\mathrm{LCU/USD}_{it})$, and $d_{it}=100(q_{it}-q_{i,t-1})$. The benchmark relates $d_{it}$ to the level $s_{it}$, country and month fixed effects, and lagged annual inflation. Country effects account for time-invariant differences across economies. Month effects account for shifts common to all included countries in a given month; they do not account for different countries' responses to the same shock.
+
+For each horizon $h$ from zero through six months, I fit two separate projections:
+\begin{align*}
+100(q_{i,t+h}-q_{i,t-1}) &=
+ \alpha_{ih}+\tau_{th}+\beta_h\Delta s_{it}+\gamma_h'W_{it}+u_{ith},\\
+s_{i,t+h}-s_{i,t-1} &=
+ a_{ih}+b_{th}+\delta_h d_{it}+c_h'W_{it}+v_{ith}.
+\end{align*}
+$W_{it}$ contains the first three monthly lags of $d_{it}$ and $\Delta s_{it}$, and the first lag of year-on-year CPI inflation. Horizon zero is contemporaneous. A positive one-month reverse coefficient means a larger cumulative search-index change from the month before depreciation through the following month; it does not isolate the search response in the following month. The cumulative outcome windows overlap for nearby origins, and the last usable origin at longer horizons moves earlier.
+
+\textbf{Instrument diagnostic.} The instrument is the product of baseline country exposure and monthly global USDT supply growth. The first stage relates USDT search interest to this interaction, with country and month effects and lagged inflation. The reduced form uses depreciation as the outcome; the second stage uses instrumented USDT interest. The first stage, reduced form, and second stage use the same observations and controls. Because the supply shock is common, cross-country differences in exposure provide the identifying variation after the month effects. Exposure measured before the sample is not necessarily exogenous. In particular, exposure can covary with countries' sensitivity to global dollar conditions or risk appetite. The first-stage statistic is reported as a diagnostic, not as evidence for the exclusion restriction.
+
+\clearpage
+\subsection*{Event comparisons and inference}
+I estimate profiles around the Terra/LUNA collapse (\TerraDate{}) and the FTX collapse (\FtxDate{}). In each event window, fixed effects and lagged inflation are combined with interactions between country exposure and each relative month from six months before to six months after the event. The month immediately before the event is omitted. Each estimated coefficient measures how the cross-country gradient of depreciation with respect to exposure differs from the omitted month. There is no untreated event-timing group, and an exposure gradient can change even if the event itself has no effect on depreciation.
+
+Country-clustered covariance is the primary estimate of uncertainty; it permits serial dependence within country, including the dependence induced by overlapping outcomes. With a modest number of countries, I also report null-imposed wild-cluster bootstrap p-values based on \BootstrapDraws{} draws for the OLS specifications. Each draw uses a common sign within a country and refits the model. This check can respond to finite-cluster behavior not reflected in a conventional p-value, but it does not make dependence across countries disappear. See \citet{cameron} for the rationale for bootstrap inference with clustered errors.
+
+The Driscoll--Kraay calculation for panel OLS aggregates score contributions by month and applies a Bartlett kernel \citep{driscoll}. For the local projections, the bandwidth is at least the horizon, subject to the available months. This is a check on sensitivity to cross-country dependence, not a guarantee that the remaining time dependence is captured. I do not apply it to the short event windows or report it for the second-stage IV estimator. The OLS wild-cluster p-values for the first stage and reduced form do not deliver weak-IV-robust inference for the second stage.
+
+Figures show pointwise normal-reference intervals constructed from country-clustered standard errors. Tables separately report clustered, wild-cluster, and Driscoll--Kraay p-values where available. These are not simultaneous bands or tests of all coefficients together.
+
+\clearpage
+\section{Results}
+\textbf{Contemporaneous benchmark.} The coefficient on log USDT search interest is \MainCoef{}; the country-clustered p-value is \MainCluster{} and the wild-cluster p-value is \MainWild{}. The positive point estimate is not precise enough to distinguish from zero. It describes within-country, same-month comovement after controlling for common month effects and lagged inflation.
+
+\textbf{Forward timing: search and later exchange rates.} In the same-month local projection the estimate is \ForwardCoef{}, with clustered p-value \ForwardCluster{} and wild p-value \ForwardWild{}. Across horizons, the forward estimates are not distinguishable from zero using the reported pointwise tests. The data therefore do not provide evidence that higher search attention comes before depreciation; they also do not rule out effects small enough to be hard to detect in this panel.
+
+\textbf{Reverse timing: exchange rates and subsequent searches.} At the one-month horizon, the cumulative log search change is higher by \ReverseCoef{} per unit of monthly FX depreciation on the log-point scale. The conventional clustered p-value is \ReverseCluster{}, but the wild-cluster and Driscoll--Kraay p-values are \ReverseWild{} and \ReverseDk{}. The contrast matters: the reverse evidence is suggestive and sensitive to the inference method, not a robust rejection across horizons. A response to currency stress is consistent with it; changes in news coverage or correlated national shocks are also consistent with it.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\textwidth]{build/projections.pdf}
+\caption{Bidirectional local projections. Points are estimates; bars are pointwise 95\% normal-reference intervals using country-clustered standard errors. Panel scales differ because the outcomes are in different units.}
+\end{figure}
+
+\clearpage
+\subsection*{Supply and event diagnostics}
+The same-sample first-stage clustered Wald statistic (the squared clustered $t$ for the excluded instrument) is \IVF{}. The reduced-form estimate is \ReducedCoef{} with clustered p-value \ReducedCluster{}. The accompanying second-stage estimate is imprecise. Taken together, these numbers do not provide a reliable basis for causal interpretation. Even a stronger first stage would not establish whether exposure-weighted supply growth moves FX only through the search-interest measure.
+
+In the event comparisons, no individually tested pre-event coefficient has a wild-cluster p-value below five percent. The FTX lead five months before the event has wild-cluster p-value \FtxPreWild{}, and there is no joint pre-trend test. After Terra/LUNA, the first post-event month has conventional clustered p-value \TerraPostCluster{} but wild-cluster p-value \TerraPostWild{}. That difference, together with the examination of several months, argues against interpreting the individual estimate as an event effect. The event profiles are best read as descriptive exposure comparisons: they do not show what would have happened to the same group of currencies absent a global crypto event.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\textwidth]{build/events.pdf}
+\caption{Depreciation gradients by pre-period USDT search exposure. The dotted line marks the omitted month before the event. Bars are pointwise 95\% normal-reference intervals using country-clustered standard errors.}
+\end{figure}
+
+\clearpage
+\section{Robustness}
+Using the official Argentine exchange rate changes the sign of the same-month forward estimate to \OfficialCoef{}, with clustered p-value \OfficialCluster{}. The pooled winsorization check trims the influence of extreme monthly FX moves by clipping depreciation at the first and ninety-ninth percentiles. The same-month benchmark under that check has clustered p-value \WinsorCluster{}. The no-inflation estimate that includes Venezuela uses \WithVeObs{} observations and has clustered p-value \WithVeCluster{}. These comparisons change the sample, regressor controls, or outcome definition; none is a substitute for the primary specification.
+
+The Binance keyword is a broader attention measure and is not interchangeable with USDT. The same-month and three-month forward Binance coefficients have Driscoll--Kraay p-values \BinanceDk{} and \BinanceLaterDk{}, respectively, while their clustered p-values are \BinanceCluster{} and \BinanceLaterCluster{}. This sensitivity cuts against extending a finding about USDT to all crypto search interest. The surviving comparisons are exploratory and pointwise. The public robustness table also reports a subset with a policy-rate control, a shorter window, and leave-one-country-out checks.
+
+\section{Limitations}
+Search intensity is measured on Google's relative scale, separately by geography and term. Index changes do not recover the number of searchers or the value traded. In low-volume regions the same index change may have a different meaning, and grouping weekly observations into months need not align activity precisely with month-end FX. Vendor revisions, API access, and sampling can make a new Trends pull differ from the archived study snapshot.
+
+Monthly aggregation also leaves open what happened first within a month. Fixed effects remove additive differences, not country-specific reactions to shared news. The local projections are pointwise and do not test the full paths jointly. The weak instrument, the possibility of supply responding to global conditions, and the lack of an untreated event group prevent causal interpretation. These are limitations on what the estimates identify, not just on their precision.
+
+\section{Conclusion}
+The panel provides no forward evidence and only suggestive reverse evidence. Distinguishing a response to currency weakness from an effect on the currency would require dated transaction flows and plausibly exogenous variation.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem[Borusyak et al.(2022)]{borusyak}
+Borusyak, K., P. Hull, and X. Jaravel (2022). Quasi-experimental shift-share research designs. \emph{Review of Economic Studies}, 89(1), 181--213. \href{https://doi.org/10.1093/restud/rdab030}{doi:10.1093/restud/rdab030}.
+\bibitem[Cameron et al.(2008)]{cameron}
+Cameron, A. C., J. B. Gelbach, and D. L. Miller (2008). Bootstrap-based improvements for inference with clustered errors. \emph{Review of Economics and Statistics}, 90(3), 414--427. \href{https://doi.org/10.1162/rest.90.3.414}{doi:10.1162/rest.90.3.414}.
+\bibitem[Choi and Varian(2012)]{choivarian}
+Choi, H., and H. Varian (2012). Predicting the present with Google Trends. \emph{Economic Record}, 88(s1), 2--9. \href{https://doi.org/10.1111/j.1475-4932.2012.00809.x}{doi:10.1111/j.1475-4932.2012.00809.x}.
+\bibitem[Driscoll and Kraay(1998)]{driscoll}
+Driscoll, J. C., and A. C. Kraay (1998). Consistent covariance matrix estimation with spatially dependent panel data. \emph{Review of Economics and Statistics}, 80(4), 549--560. \href{https://doi.org/10.1162/003465398557825}{doi:10.1162/003465398557825}.
+\bibitem[Gopinath and Stein(2021)]{gopinathstein}
+Gopinath, G., and J. C. Stein (2021). Banking, trade, and the making of a dominant currency. \emph{Quarterly Journal of Economics}, 136(2), 783--830. \href{https://doi.org/10.1093/qje/qjaa036}{doi:10.1093/qje/qjaa036}.
+\bibitem[Jordà(2005)]{jorda}
+Jordà, Ò. (2005). Estimation and inference of impulse responses by local projections. \emph{American Economic Review}, 95(1), 161--182. \href{https://doi.org/10.1257/0002828053828518}{doi:10.1257/0002828053828518}.
+\end{thebibliography}
+
+\subsection*{Data providers}
+\href{https://data.bis.org/}{Bank for International Settlements} (exchange rates, inflation and policy rates);
+\href{https://data.imf.org/}{International Monetary Fund} (consumer price indexes);
+\href{https://bluelytics.com.ar/}{Bluelytics} (Argentina blue-market rate);
+\href{https://trends.google.com/trends/}{Google Trends} (search indexes);
+\href{https://defillama.com/stablecoins}{DefiLlama} (USDT circulating supply).
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{Benchmark and sensitivity tables}
+In the tables, SE is the country-clustered standard error, Cluster is its p-value, Wild is the wild-cluster p-value, and DK is the Driscoll--Kraay p-value. Missing entries denote inference methods not reported for that estimate. $N$ counts country-month observations.
+
+\begin{table}[!h]
+\centering
+\caption{Benchmark, selected local projections, and IV diagnostic}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Estimate & Coef. & SE & Cluster & Wild & DK & $N$ & Countries \\
+\midrule
+\input{build/headline.tex}
+\end{tabular}
+\par\smallskip
+\raggedright Main: contemporaneous benchmark. Forward: same-month local projection. Reverse: one-month cumulative local projection. First: first stage (Wald statistic \IVF{}). Reduced: reduced form. Iv: second stage.
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Selected robustness estimates}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Specification & Coef. & SE & Cluster & DK & $N$ \\
+\midrule
+\input{build/sensitivity.tex}
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Local projection estimates by horizon}
+\begin{table}[!h]
+\centering
+\caption{Forward: search-index change and cumulative depreciation}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Horizon & Coef. & SE & Cluster & Wild & DK & $N$ & Countries \\
+\midrule
+\input{build/forward.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Reverse: depreciation and cumulative log search-index change}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Horizon & Coef. & SE & Cluster & Wild & DK & $N$ & Countries \\
+\midrule
+\input{build/reverse.tex}
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Event-time estimates}
+\begin{table}[!h]
+\centering
+\caption{Terra/LUNA: depreciation gradient relative to the pre-event month}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Month & Coef. & SE & Cluster & Wild & $N$ & Countries \\
+\midrule
+\input{build/terra.tex}
+\end{tabular}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{FTX: depreciation gradient relative to the pre-event month}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Month & Coef. & SE & Cluster & Wild & $N$ & Countries \\
+\midrule
+\input{build/ftx.tex}
+\end{tabular}
+\end{table}
+\end{document}

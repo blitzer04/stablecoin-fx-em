@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/processed/
+/data/raw
+/data/manual
+results/data_quality.md
+results/figures/
+results/tables/coverage.csv
+results/tables/coverage.md
+/paper/build/

@@ -1,0 +1,146 @@
+sample:
+  countries:
+    AR: ARS
+    BR: BRL
+    CL: CLP
+    CO: COP
+    EG: EGP
+    GH: GHS
+    HU: HUF
+    IN: INR
+    ID: IDR
+    KE: KES
+    MY: MYR
+    MX: MXN
+    MA: MAD
+    NG: NGN
+    PK: PKR
+    PE: PEN
+    PH: PHP
+    PL: PLN
+    RO: RON
+    RU: RUB
+    ZA: ZAR
+    LK: LKR
+    TH: THB
+    TR: TRY
+    UA: UAH
+    VN: VND
+    BD: BDT
+    KZ: KZT
+    VE: VES
+    BO: BOB
+  fetch_start: 2019-01
+  fetch_end: 2024-06
+  estimation_start: 2020-01
+  estimation_end: 2024-06
+  comparable_end: 2023-12
+  cpi_start: 2018-01
+  redenominations:
+    - iso2: VE
+      before: 2021-10
+      factor: 1000000
+  bis_cpi_countries:
+    - AR
+    - BR
+    - CL
+    - CO
+    - HU
+    - ID
+    - IN
+    - MA
+    - MX
+    - MY
+    - PE
+    - PH
+    - PL
+    - RO
+    - RU
+    - TH
+    - TR
+    - ZA
+  imf_countries:
+    BD: BGD
+    BO: BOL
+    EG: EGY
+    GH: GHA
+    KZ: KAZ
+    KE: KEN
+    LK: LKA
+    NG: NGA
+    PK: PAK
+    UA: UKR
+    VN: VNM
+  regions:
+    Africa: [GH, KE, NG, ZA, EG, MA]
+    Latin America: [AR, BR, CL, CO, PE, BO, VE, MX]
+    Asia: [BD, ID, IN, KZ, MY, PH, PK, TH, VN, LK]
+    Europe/Other: [HU, PL, RO, RU, TR, UA]
+  trend_geo_names:
+    Argentina: AR
+    Bangladesh: BD
+    Bolivia: BO
+    Brazil: BR
+    Chile: CL
+    Colombia: CO
+    Egypt: EG
+    Ghana: GH
+    Hungary: HU
+    India: IN
+    Indonesia: ID
+    Kenya: KE
+    Kazakhstan: KZ
+    Sri Lanka: LK
+    Morocco: MA
+    Mexico: MX
+    Malaysia: MY
+    Nigeria: NG
+    Peru: PE
+    Philippines: PH
+    Pakistan: PK
+    Poland: PL
+    Romania: RO
+    Russia: RU
+    Thailand: TH
+    Türkiye: TR
+    Ukraine: UA
+    Vietnam: VN
+    Venezuela: VE
+    South Africa: ZA
+  bis_policy_countries:
+    - AR
+    - BR
+    - CL
+    - CO
+    - HU
+    - ID
+    - IN
+    - MA
+    - MX
+    - MY
+    - PE
+    - PH
+    - PL
+    - RO
+    - RU
+    - TH
+    - TR
+    - ZA
+sources:
+  bis: https://stats.bis.org/api/v2/data/dataflow/BIS
+  bluelytics: https://api.bluelytics.com.ar/v2/evolution.json
+  imf: https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/CPI
+  defillama: https://stablecoins.llama.fi/stablecoincharts/all?stablecoin=1
+trends:
+  keywords: [USDT, Binance]
+  timeframe: "2019-07-01 2024-06-30"
+  exposure_timeframe: "2019-07-01 2019-12-31"
+  sleep_seconds: 15
+  error_backoff_seconds: 60
+  retries: 4
+models:
+  wild_bootstrap_reps: 999
+  wild_bootstrap_seed: 42
+  events:
+    Terra/LUNA: 2022-05
+    FTX: 2022-11
